@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de boules de Noël au prénom</title>
+<meta name="claude:search" content="Page de fin du générateur de boules de Noël au prénom de M3DS : message de remerciement et de joyeux Noël sur fond vert sapin avec de la neige qui tombe.">
+<style>
+@font-face{font-family:'Fredoka';src:url(fonts/ui-fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Nunito';src:url(fonts/ui-nunito-400.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0d3326;color:#fbf7ef;font:17px/1.55 Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow-x:clip}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:540px}
+img{display:block;margin:0 auto 18px;height:150px;width:auto;background:#fbf7ef;border-radius:20px;padding:8px 10px}
+h1{font:700 clamp(32px,6vw,48px)/1.05 Fredoka,sans-serif;color:#f2c14e;margin:0 0 14px}
+.big{font:700 20px/1.4 Fredoka,sans-serif}
+a{color:#f2c14e}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <img src="logo-noel.png" alt="M3DS, modélisation et impression 3D" width="130" height="150">
+  <h1>Joyeux Noël à vous tous&nbsp;!</h1>
+  <p class="big">Un immense merci à toutes celles et ceux qui ont utilisé le générateur de boules de Noël M3DS.</p>
+  <p>Le générateur est maintenant fermé. Belles fêtes de fin d'année, et à très bientôt pour de nouvelles créations sur <a href="https://www.tiktok.com/@m3dsfr">TikTok</a> ou sur <a href="https://linktr.ee/maker3dservices">Linktree</a>.</p>
+</main>
+<script>
+{
+  const c = document.getElementById("snow"), x = c.getContext("2d"); let f = [];
+  const size = () => { c.width = innerWidth; c.height = innerHeight; f = Array.from({ length: Math.min(160, innerWidth * innerHeight / 9000 | 0) }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: 1 + Math.random() * 2.8, v: .3 + Math.random() * .9, w: Math.random() * 6.28 })); };
+  const draw = () => { x.clearRect(0, 0, c.width, c.height); x.fillStyle = "rgba(255,255,255,.85)";
+    for (const p of f) { p.y += p.v; p.w += .01; p.x += Math.sin(p.w) * .4; if (p.y > c.height + 4) { p.y = -4; p.x = Math.random() * c.width; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
+    requestAnimationFrame(draw); };
+  size(); addEventListener("resize", size); draw();
+}
+</script>
+</body>
+</html>

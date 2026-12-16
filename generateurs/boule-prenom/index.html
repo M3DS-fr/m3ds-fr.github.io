@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de boules de Noël au prénom</title>
+<meta name="claude:search" content="Générateur en ligne de boules de Noël plates personnalisées au prénom, à imprimer en 3D. On tape un prénom, on choisit un thème de Noël, une police et un diamètre, et l'aperçu de la boule se met à jour. Page festive vert sapin et rouge avec de la neige qui tombe en fond, compte à rebours jusqu'au réveillon.">
+<style>
+@font-face{font-family:'Fredoka';src:url(fonts/ui-fredoka-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(fonts/ui-fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Nunito';src:url(fonts/ui-nunito-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito';src:url(fonts/ui-nunito-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Mountains of Christmas';src:url(fonts/ui-moc-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Pacifico';src:url(fonts/pacifico.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Lobster';src:url(fonts/lobster.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Anton';src:url(fonts/anton.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Titan One';src:url(fonts/titan-one.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Luckiest Guy';src:url(fonts/luckiest-guy.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Baloo 2';src:url(fonts/baloo-2.woff) format('woff');font-weight:800;font-display:swap}
+@font-face{font-family:'Fredoka P';src:url(fonts/fredoka.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Chewy';src:url(fonts/chewy.woff) format('woff');font-weight:400;font-display:swap}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#0d3326;--bg2:#0a281e;--card:#123f30;--ink:#fbf7ef;--mute:#c9d8cf;--red:#d42a3c;--gold:#f2c14e;--line:#2a5a48}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--gold)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+header{position:relative;z-index:1;background:#082219;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:14px}
+.brand img{display:block;height:110px;width:auto;background:var(--ink);border-radius:16px;padding:5px 8px}
+.count{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:#0006;border:2px solid var(--gold);border-radius:99px;padding:6px 16px 6px 8px;font:600 17px Fredoka,sans-serif}
+.count[hidden]{display:none}
+.count svg{width:30px;height:30px;flex:none}
+.count b{color:var(--gold);font-size:22px}
+.count small{font:13px Nunito,sans-serif;color:var(--mute)}
+.ver{font-size:13px;background:#ffffff14;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.cd{margin-left:auto;font:600 15px Fredoka,sans-serif;display:flex;gap:8px;align-items:center}
+.cd b{background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;font-size:18px}
+.lights{position:relative;z-index:1;height:18px;background:radial-gradient(circle at 12px 6px,var(--gold) 4px,transparent 5px) 0 0/48px 18px,radial-gradient(circle at 36px 8px,#7fd6ff 4px,transparent 5px) 0 0/48px 18px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{filter:hue-rotate(140deg) brightness(1.3)}}
+.hero{padding:26px 0 6px}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero h1 em{font:400 1em 'Mountains of Christmas',cursive;font-weight:700;font-style:normal;color:var(--gold)}
+.hero p{color:var(--mute);margin:10px 0 0;max-width:62ch}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="https://m3ds-fr.github.io/"><img src="logo-noel.png" alt="M3DS, modélisation et impression 3D" width="73" height="84"></a>
+  <span class="ver" id="ver">v1.0.0 · aperçu</span>
+  <div class="cd" id="cd">Fermeture du générateur dans <b id="cdd">–</b> j <b id="cdh">–</b> h</div>
+</div></header>
+<div class="lights" aria-hidden="true"></div>
+<section class="wrap hero">
+  <h1>Ta boule de Noël <em>au prénom</em></h1>
+  <p>Tape un prénom, choisis un décor et une police : ta boule plate est prête à imprimer en 3D, en une seule pièce. Gratuit jusqu'au réveillon.</p>
+  <div class="count" aria-live="polite"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="12" y="2" width="6" height="5" rx="1" fill="#f2c14e"/><circle cx="15" cy="17" r="11" fill="#d42a3c"/><path d="M5 15q10 5 20 0" stroke="#fbf7ef" stroke-width="2" fill="none"/><circle cx="11" cy="13" r="2.5" fill="#fff8"/></svg><span><b id="cnt">…</b> boules de Noël créées <small id="cntNote"></small></span></div>
+</section>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;padding:18px 0 30px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.stage{background:radial-gradient(circle at 50% 40%,#1d5a44,#0a281e 75%);border:2px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:12px;align-self:start}
+@media(max-width:860px){.stage{position:static}}
+#view{width:100%;max-width:560px;aspect-ratio:1;position:relative;touch-action:none;cursor:grab}
+#view canvas{display:block;width:100%!important;height:100%!important}
+#load[hidden]{display:none}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:var(--mute);font:600 17px Fredoka,sans-serif}
+.vbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.vbtn button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:#0a281e;color:var(--ink);cursor:pointer;padding:6px 14px}
+.vbtn button[aria-pressed=true]{border-color:var(--gold)}
+.hint{margin:0;font-size:13px;color:var(--mute);text-align:center}
+.dims{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.dims span{background:#0005;border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.dims b{color:var(--gold)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:20px}
+.f>label,.f>.lb{display:block;font:600 17px Fredoka,sans-serif;margin-bottom:8px}
+.f small{color:var(--mute);font-size:13px}
+input[type=text]{width:100%;font-size:22px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fbf7ef;color:#1b1b1b}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.th{background:#0a281e;border:2px solid var(--line);border-radius:14px;padding:6px 4px 4px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.2;min-height:44px}
+.th canvas{width:54px;height:54px}
+.th[aria-pressed=true]{border-color:var(--gold);background:#3a2a0f}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.fo{background:#fbf7ef;color:#1b1b1b;border:3px solid transparent;border-radius:12px;padding:8px 6px;cursor:pointer;font-size:21px;min-height:48px;line-height:1.1}
+.fo small{display:block;font:12px Nunito,sans-serif;color:#555;margin-top:3px}
+.fo[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--gold)}
+.row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--gold);height:44px}
+.out{font:700 18px Fredoka,sans-serif;min-width:70px;text-align:right}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#0a281e;color:var(--ink);cursor:pointer;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1b1b1b;border-color:var(--gold);font-weight:700}
+#pctRow{margin-top:8px}
+#pctRow[hidden]{display:none}
+.go{min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 21px Fredoka,sans-serif;cursor:pointer;box-shadow:0 5px 0 #8f1724}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1724}
+.note{font-size:14px;color:var(--mute);margin:-8px 0 0}
+#msg{min-height:1.2em;color:var(--gold);font-weight:700;margin:-8px 0 0}
+</style>
+<main class="wrap app">
+  <div class="stage">
+    <div id="view" aria-label="Aperçu 3D de la boule, à faire tourner"><p id="load">Préparation de l'atelier 3D…</p></div>
+    <div class="vbtn"><button type="button" id="vFace">De face</button><button type="button" id="vBiais">De biais</button><button type="button" id="vTourne" aria-pressed="true">Rotation auto</button></div>
+    <p class="hint">Fais tourner la boule à la souris ou au doigt, zoome avec la molette ou en pinçant.</p>
+    <div class="dims" id="dims"></div>
+  </div>
+
+  <div class="panel">
+    <div class="f">
+      <label for="name">Prénom</label>
+      <input type="text" id="name" maxlength="14" value="Papa" autocomplete="off">
+    </div>
+    <div class="f">
+      <span class="lb">Décor</span>
+      <div class="themes" id="themes"></div>
+    </div>
+    <div class="f">
+      <span class="lb">Police</span>
+      <div class="fonts" id="fonts"></div>
+    </div>
+    <div class="f">
+      <label for="dia">Diamètre <small>(de 60 à 120 mm)</small></label>
+      <div class="row"><input type="range" id="dia" min="60" max="120" step="5" value="80"><span class="out" id="diaOut">80 mm</span></div>
+    </div>
+    <div class="f">
+      <span class="lb">Taille du prénom</span>
+      <div class="seg" id="sizes">
+        <button type="button" data-m="0" aria-pressed="true">Normale</button>
+        <button type="button" data-m="1" aria-pressed="false">Remplir l'espace</button>
+        <button type="button" data-m="2" aria-pressed="false">Personnalisée</button>
+      </div>
+      <div class="row" id="pctRow" hidden><input type="range" id="pct" min="50" max="200" step="5" value="120" aria-label="Pourcentage"><span class="out" id="pctOut">120 %</span></div>
+    </div>
+    <button class="go" id="dl" type="button">Télécharger le STL</button>
+    <p id="msg" role="status"></p>
+    <p class="note">Fichier gratuit, pour un usage personnel. Revente interdite.</p>
+  </div>
+</main>
+
+<style>
+.how{position:relative;z-index:1;background:var(--ink);color:#1b2a22;padding:34px 0}
+.how h2{font-size:clamp(26px,3.6vw,38px);color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.st{border-top:5px solid var(--red);padding-top:10px}
+.st:nth-child(2){border-color:var(--gold)}.st:nth-child(3){border-color:#1d6b4f}
+.st h3{font-size:21px;margin-bottom:6px}
+.st p{margin:0}
+.st b{color:var(--red)}
+</style>
+<section class="how"><div class="wrap">
+  <h2>Comment l'imprimer</h2>
+  <div class="steps">
+    <div class="st"><h3>Imprimer en blanc</h3><p>Pose la boule à plat, sans support. Couches de 0,2 mm, remplissage 20 % ou plus.</p></div>
+    <div class="st"><h3>Changer de couleur (option)</h3><p>Ajoute une pause à <b id="zPause">Z = 3,00 mm</b> dans ton trancheur : le prénom sortira dans une autre couleur.</p></div>
+    <div class="st"><h3>Peindre</h3><p>Aux stylos acryliques, sur le décor et sur le prénom en relief. Un vernis par-dessus, et c'est prêt pour le sapin.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{position:relative;z-index:1;background:var(--bg2);padding:24px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer img{display:block;height:64px;width:auto;background:var(--ink);border-radius:12px;padding:4px 6px}
+#closed[hidden]{display:none}
+#closed{position:fixed;inset:0;z-index:5;background:#0d3326fa;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#closed div{max-width:520px}
+#closed .clogo{display:block;margin:0 auto 18px;height:140px;width:auto;background:var(--ink);border-radius:20px;padding:8px 10px}
+#closed .big{font:600 20px/1.4 Fredoka,sans-serif}
+#closed h2{font-size:clamp(30px,5vw,46px);color:var(--gold);margin-bottom:12px}
+</style>
+<footer><div class="wrap">
+  <img src="logo-noel.png" alt="M3DS" width="56" height="64">
+  <span>Maker 3D Services · conception et impression 3D</span>
+  <a href="https://www.tiktok.com/@m3dsfr">TikTok @m3dsfr</a>
+  <a href="https://linktr.ee/maker3dservices">Tous les liens</a>
+  <a href="https://m3ds-fr.github.io/">Le site M3DS</a>
+</div></footer>
+<div id="closed" hidden><div>
+  <img class="clogo" src="logo-noel.png" alt="M3DS" width="122" height="140">
+  <h2>Joyeux Noël à vous tous&nbsp;!</h2>
+  <p class="big">Un immense merci à toutes celles et ceux qui ont utilisé le générateur de boules de Noël M3DS<span id="closedCnt"></span>.</p>
+  <p>Le générateur est maintenant fermé. Belles fêtes de fin d'année, et à très bientôt pour de nouvelles créations sur <a href="https://www.tiktok.com/@m3dsfr">TikTok</a> ou sur <a href="https://linktr.ee/maker3dservices">Linktree</a>.</p>
+</div></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/opentype.min.js"></script>
+<script src="boule.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
