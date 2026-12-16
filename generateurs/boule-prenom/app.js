@@ -1,10 +1,9 @@
 // Générateur de boules de Noël au prénom – M3DS
 import Module from "./lib/manifold.js";
 
-const VERSION = "1.0.6";
+const VERSION = "1.0.7";
 const LIVE = location.hostname.endsWith("github.io");   // vrai site (pas l'aperçu)
 const COUNTER_URL = "https://m3ds-compteur.maker3dservices.workers.dev";   // adresse du compteur Cloudflare (vide = aperçu, nombre d'exemple)
-const END = Date.UTC(2026, 11, 24, 22, 59, 0);   // 24/12 23:59 heure de Paris
 const T = BouleGeo.T, RELIEF = BouleGeo.RELIEF;
 // libellé, famille CSS (boutons), fichier, graisse
 const FONTS = [
@@ -25,14 +24,44 @@ const otf = {};
 $("ver").textContent = "v" + VERSION + (LIVE ? "" : " · aperçu");
 
 // --- fermeture / compte à rebours
+// Ouvert chaque année du 1er novembre 0 h au 24 décembre 23 h 59, heure de Paris (UTC+1 à ces dates)
+const OPEN_AT = y => Date.UTC(y, 9, 31, 23, 0);      // 1/11 0:00 Paris
+const CLOSE_AT = y => Date.UTC(y, 11, 24, 22, 59);   // 24/12 23:59 Paris
+function parisDate(ms) {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date(ms)))
+    if (x.type !== "literal") p[x.type] = +x.value;
+  return p;
+}
+function season(ms) {
+  const p = parisDate(ms), y = p.year;
+  if (ms >= OPEN_AT(y) && ms < CLOSE_AT(y)) return { state: "open", close: CLOSE_AT(y) };
+  const next = ms < OPEN_AT(y) ? OPEN_AT(y) : OPEN_AT(y + 1);
+  const noel = p.month === 12 || (p.month === 1 && p.day <= 6);   // du 25/12 au 6/1
+  return { state: noel ? "noel" : "wait", next };
+}
+const cdHTML = $("cd").innerHTML;
 function tick() {
-  const left = END - Date.now();
-  if (left <= 0 || location.hash === "#apercu-fermeture") { $("closed").hidden = false; $("cd").textContent = "Générateur fermé"; return; }
+  const now = Date.now(), s = season(now);
+  const state = location.hash === "#apercu-fermeture" ? "noel" : location.hash === "#apercu-attente" ? "wait" : s.state;
+  if (state !== "open") {
+    $("closed").hidden = false;
+    $("closedNoel").hidden = state !== "noel";
+    $("closedWait").hidden = state !== "wait";
+    const next = s.next || OPEN_AT(parisDate(now).year + 1);
+    const days = Math.max(1, Math.ceil((next - now) / 864e5));
+    $("waitDays").textContent = days; $("waitUnit").textContent = days > 1 ? "jours" : "jour";
+    $("cd").textContent = "Générateur fermé";
+    return;
+  }
+  $("closed").hidden = true;
+  if (!$("cdd")) $("cd").innerHTML = cdHTML;
+  const left = s.close - now;
   $("cdd").textContent = Math.floor(left / 864e5);
   $("cdh").textContent = Math.floor(left % 864e5 / 36e5);
 }
 tick(); setInterval(tick, 60000);
-addEventListener("hashchange", () => { $("closed").hidden = true; tick(); });
+addEventListener("hashchange", tick);
 
 // --- neige
 const sc = $("snow"), sx = sc.getContext("2d");
@@ -67,11 +96,11 @@ function loadCount() {
     if (LIVE) document.querySelector(".count").hidden = true; else showCount(1234, true);
     return;
   }
-  fetch(COUNTER_URL).then(r => r.json()).then(d => showCount(d.n, false)).catch(() => {});
+  fetch(COUNTER_URL).then(r => r.json()).then(d => { if (typeof d.n === "number") showCount(d.n, false); }).catch(() => {});
 }
 function hitCount() {
   if (!COUNTER_URL) return;
-  fetch(COUNTER_URL, { method: "POST" }).then(r => r.json()).then(d => showCount(d.n, false)).catch(() => {});
+  fetch(COUNTER_URL, { method: "POST" }).then(r => r.json()).then(d => { if (typeof d.n === "number") showCount(d.n, false); }).catch(() => {});
 }
 loadCount(); setInterval(loadCount, 60000);
 
