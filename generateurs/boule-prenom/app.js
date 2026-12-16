@@ -1,9 +1,9 @@
 // Générateur de boules de Noël au prénom – M3DS
 import Module from "./lib/manifold.js";
 
-const VERSION = "1.0.5";
+const VERSION = "1.0.6";
 const LIVE = location.hostname.endsWith("github.io");   // vrai site (pas l'aperçu)
-const COUNTER_URL = "";   // adresse du compteur Cloudflare (vide = aperçu, nombre d'exemple)
+const COUNTER_URL = "https://m3ds-compteur.maker3dservices.workers.dev";   // adresse du compteur Cloudflare (vide = aperçu, nombre d'exemple)
 const END = Date.UTC(2026, 11, 24, 22, 59, 0);   // 24/12 23:59 heure de Paris
 const T = BouleGeo.T, RELIEF = BouleGeo.RELIEF;
 // libellé, famille CSS (boutons), fichier, graisse
