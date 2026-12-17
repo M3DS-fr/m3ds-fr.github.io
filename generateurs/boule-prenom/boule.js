@@ -97,15 +97,11 @@
         if (!fl.length) break;
         for (const r of fl) for (const b of bridges) if (b.cx >= r.min[0] && b.cx <= r.max[0]) b.d += 1.5;
       }
-      if (bridges.length) {                       // marge pour une soudure franche
-        bridges.forEach(b => b.d += 1.2);
-        joined = keep(CrossSection.union([txt, ...bridges.map(rect)]));
-      }
-      txt = joined;
-
-      const body = keep(keep(base.scale(k)).extrude(T));
-      const letters = keep(keep(txt.scale(k)).extrude(T + RELIEF));
-      const m = Manifold.union(body, letters);
+      // marge pour une soudure franche ; les ponts restent à la hauteur de la boule (3 mm), comme dans Fusion
+      bridges.forEach(b => b.d += 1.2);
+      const parts3d = [keep(keep(base.scale(k)).extrude(T)), keep(keep(txt.scale(k)).extrude(T + RELIEF))];
+      if (bridges.length) parts3d.push(keep(keep(keep(CrossSection.union(bridges.map(rect))).scale(k)).extrude(T)));
+      const m = Manifold.union(parts3d);
       const dec = m.decompose(); const pieces = dec.length; dec.forEach(x => x.delete());
       return { manifold: m, cap: L.cap * k, reduced: L.reduced, pieces };
     } finally { trash.forEach(o => { try { o.delete(); } catch (e) {} }); }
