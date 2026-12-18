@@ -77,33 +77,108 @@
         .map(p => keep(new CrossSection(p, "NonZero")));
       let txt = keep(CrossSection.union(parts));
 
-      // petits ponts sous les accents / points isolés (comme bridges_for),
-      // allongés pas à pas jusqu'à toucher la lettre
-      const half = Math.max(0.7, 0.7 * k) / k, bridges = [];
-      // pièces qui ne touchent pas la barre, avec le x de leur point le plus bas
-      const floating = cs => cs.decompose().map(keep).filter(pc => pc.bounds().min[1] > BAR_Y - 0.1).map(pc => {
-        const r = pc.bounds(); let lx = (r.min[0] + r.max[0]) / 2, ly = Infinity;
-        for (const poly of pc.toPolygons()) for (const q of poly) { const x = q.x ?? q[0], y = q.y ?? q[1]; if (y < ly) { ly = y; lx = x; } }
-        r.lx = Math.min(Math.max(lx, r.min[0] + half * 0.8), r.max[0] - half * 0.8);
-        return r;
-      });
-      const bot = b => Math.max(b.y0 - b.d, BAR_Y - 2.5);   // jamais sous la barre
-      const rect = b => keep(new CrossSection([[[b.cx - half, bot(b)], [b.cx + half, bot(b)], [b.cx + half, b.y0 + 0.6], [b.cx - half, b.y0 + 0.6]]]));
-      for (const r of floating(txt)) bridges.push({ cx: r.lx, x1: r.min[0], x2: r.max[0], y0: r.min[1], d: 2.5 });
-      let joined = txt;
-      for (let it = 0; it < 40 && bridges.length; it++) {
-        joined = keep(CrossSection.union([txt, ...bridges.map(rect)]));
-        const fl = floating(joined);
-        if (!fl.length) break;
-        for (const r of fl) for (const b of bridges) if (b.cx >= r.min[0] && b.cx <= r.max[0]) b.d += 1.5;
+      // Ponts des points et accents (et des lettres qui ne touchent pas la barre) :
+      // chaque pièce « flottante » est reliée à ce qui est juste en dessous (lettre ou barre),
+      // à l'endroit où l'écart est le plus court, avec un pont caché dans les deux formes.
+      const half = Math.max(0.7, 0.7 * k) / k, OV = 0.5, bridges = [];
+      const hullOf = pts => {                // enveloppe convexe (chaîne monotone)
+        const p = [...pts].sort((u, v) => u[0] - v[0] || u[1] - v[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        const lo = [], hi = [];
+        for (const q of p) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+        for (const q of p.reverse()) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], q) <= 0) hi.pop(); hi.push(q); }
+        return lo.slice(0, -1).concat(hi.slice(0, -1));
+      };
+      const ptsOf = cs => cs.toPolygons().map(poly => poly.map(q => [q.x ?? q[0], q.y ?? q[1]]));
+      const colYs = (polys, x) => {          // ordonnées où la verticale x coupe les contours
+        const ys = [];
+        for (const pl of polys) for (let i = 0, n = pl.length; i < n; i++) {
+          const [ax, ay] = pl[i], [bx, by] = pl[(i + 1) % n];
+          if ((ax <= x) !== (bx <= x)) ys.push(ay + (by - ay) * (x - ax) / (bx - ax));
+        }
+        return ys;
+      };
+      const pieces = txt.decompose().map(keep);
+      const info = pieces.map(pc => ({ pc, r: pc.bounds(), polys: ptsOf(pc) }));
+      // relie chaque pièce flottante à une pièce déjà accrochée (ou à la barre), la plus proche d'abord
+      const anchored = info.map(o => o.r.min[1] <= BAR_Y - 0.1);
+      const connect = P => {
+        const others = info.filter((o, k) => anchored[k] && o !== P).flatMap(o => o.polys);
+        const col = x => {                                           // écart vertical sous P en x
+          const py = colYs(P.polys, x).sort((u, v) => u - v); if (!py.length) return null;
+          const pBot = py[0], pTh = py.length > 1 ? py[1] - py[0] : 1;          // épaisseur de P à cet endroit
+          const bs = colYs(others, x).filter(y => y < pBot - 1e-6).sort((u, v) => v - u);
+          let below = bs.length ? bs[0] : -Infinity, bTh = bs.length > 1 ? bs[0] - bs[1] : 1;
+          if (Math.abs(x) < 40 && BAR_Y < pBot && BAR_Y >= below) { below = BAR_Y; bTh = 2; }   // la barre
+          return below === -Infinity ? null : { pBot, below, pTh, bTh };
+        };
+        // 1) meilleure colonne verticale, pont entièrement dans la pièce et dans la lettre
+        let best = null;
+        for (const f of [0.8, 0.55]) {                               // pont normal, sinon plus fin (lettres étroites)
+          let bf = null;
+          for (let x = P.r.min[0] + half * f; x <= P.r.max[0] - half * f + 1e-9; x += 0.05) {
+            const c = [col(x - half * f), col(x), col(x + half * f)];
+            if (c.some(v => !v)) continue;
+            const gap = Math.max(...c.map(v => v.pBot - v.below));
+            if (!bf || gap < bf.gap - 1e-6) bf = { gap, x, f };
+          }
+          if (bf && (!best || bf.gap < best.gap - 0.5)) best = bf;
+        }
+        if (best) {          // pont qui épouse les deux formes : il mord dans chacune sans en ressortir
+          const up = [], dn = [];
+          const c0 = col(best.x);
+          for (let i = 0; i <= 8; i++) {
+            const xx = best.x - half * best.f + 2 * best.f * half * i / 8, v = col(xx);
+            if (!v || Math.abs(v.below - c0.below) > 1 || Math.abs(v.pBot - c0.pBot) > 1) continue;   // même lettre que le centre
+            up.push([xx, v.pBot + Math.min(OV, 0.45 * v.pTh)]);
+            dn.push([xx, v.below - Math.min(OV, 0.45 * v.bTh)]);
+          }
+          best.poly = [...dn, ...up.reverse()];
+        }
+        // 2) secours : liaison la plus courte (même en biais) vers une lettre déjà accrochée
+        let near = null;
+        for (const pl of P.polys) for (const [ax, ay] of pl) for (const ol of others) for (const [bx, by] of ol) {
+          const d = Math.hypot(bx - ax, by - ay);
+          if (!near || d < near.d) near = { d, ax, ay, bx, by };
+        }
+        if (near && (!best || best.gap > 2 * near.d + 1)) {
+          // « col » entre les deux contours : enveloppe des points de chaque forme proches du contact
+          const pick = (polys, cx, cy) => polys.flat().filter(([x, y]) => Math.hypot(x - cx, y - cy) <= half * 1.1);
+          const ux = (near.bx - near.ax) / (near.d || 1), uy = (near.by - near.ay) / (near.d || 1);
+          const inA = [near.ax - ux * OV, near.ay - uy * OV], inB = [near.bx + ux * OV, near.by + uy * OV];   // morsure dans chaque forme
+          const w = half * 0.7, nx = -uy * w, ny = ux * w;                                           // tige minimale garantie
+          const hull = hullOf([...pick(P.polys, near.ax, near.ay), ...pick(others, near.bx, near.by),
+            [inA[0] + nx, inA[1] + ny], [inA[0] - nx, inA[1] - ny], [inB[0] + nx, inB[1] + ny], [inB[0] - nx, inB[1] - ny]]);
+          if (hull.length >= 3) best = { gap: near.d, poly: hull };
+        }
+        return best;
+      };
+      for (let guard = 0; guard < info.length && anchored.includes(false); guard++) {
+        let pick = null;
+        info.forEach((P, k) => { if (!anchored[k]) { const b = connect(P); if (b && (!pick || b.gap < pick.b.gap)) pick = { k, b }; } });
+        if (!pick) break;
+        bridges.push(pick.b); anchored[pick.k] = true;
       }
-      // marge pour une soudure franche ; les ponts restent à la hauteur de la boule (3 mm), comme dans Fusion
-      bridges.forEach(b => b.d += 1.2);
+      // les ponts restent à la hauteur de la boule (3 mm), comme dans Fusion
+      let brCS = bridges.length ? keep(CrossSection.union(bridges.map(b => keep(new CrossSection([b.poly], "NonZero"))))) : null;
+      if (brCS) {                                                     // enlève les miettes (éclats de calcul)
+        const ok = brCS.decompose().map(keep).filter(x => x.area() > 0.05);
+        brCS = ok.length ? keep(CrossSection.union(ok)) : null;
+      }
+      const bridgeInfo = bridges.map(b => ({ gap: b.gap }));
+      if (brCS && opt.debug) {                                       // surface de pont visible (hors lettres)
+        const vis = keep(CrossSection.difference([brCS, txt, base]));
+        bridgeInfo.visible = vis.area(); bridgeInfo.ideal = bridges.reduce((s, b) => s + 2 * half * b.gap, 0);
+      }
       const parts3d = [keep(keep(base.scale(k)).extrude(T)), keep(keep(txt.scale(k)).extrude(T + RELIEF))];
-      if (bridges.length) parts3d.push(keep(keep(keep(CrossSection.union(bridges.map(rect))).scale(k)).extrude(T)));
-      const m = Manifold.union(parts3d);
-      const dec = m.decompose(); const pieces = dec.length; dec.forEach(x => x.delete());
-      return { manifold: m, cap: L.cap * k, reduced: L.reduced, pieces };
+      if (brCS) parts3d.push(keep(keep(brCS.scale(k)).extrude(T)));
+      let m = Manifold.union(parts3d);
+      {                                                               // et les éclats de volume négligeable
+        const ps = m.decompose(), big = ps.filter(x => x.getProperties().volume > 0.2);
+        if (big.length < ps.length && big.length) { m.delete(); m = Manifold.union(big); }
+        ps.forEach(x => x.delete());
+      }
+      const dec = m.decompose(); const nPieces = dec.length; dec.forEach(x => x.delete());
+      return { manifold: m, cap: L.cap * k, reduced: L.reduced, pieces: nPieces, bridges: bridgeInfo };
     } finally { trash.forEach(o => { try { o.delete(); } catch (e) {} }); }
   }
 
