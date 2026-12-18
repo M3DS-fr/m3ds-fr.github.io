@@ -63,8 +63,8 @@ header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-blo
 </div></header>
 <div class="lights" aria-hidden="true"></div>
 <section class="wrap hero">
-  <h1>Ta boule de Noël <em>au prénom</em></h1>
-  <p>Tape un prénom, choisis un décor et une police : ta boule plate est prête à imprimer en 3D, en une seule pièce. Gratuit jusqu'au réveillon.</p>
+  <h1><span id="hWhat">Ta boule de Noël</span> <em>au prénom</em></h1>
+  <p>Tape un prénom, choisis une boule ou un grand flocon de neige, un décor et une police : ta déco plate est prête à imprimer en 3D, en une seule pièce. Gratuit jusqu'au réveillon.</p>
   <div class="count" aria-live="polite"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="12" y="2" width="6" height="5" rx="1" fill="#f2c14e"/><circle cx="15" cy="17" r="11" fill="#d42a3c"/><path d="M5 15q10 5 20 0" stroke="#fbf7ef" stroke-width="2" fill="none"/><circle cx="11" cy="13" r="2.5" fill="#fff8"/></svg><span><b id="cnt">…</b> boules de Noël créées <small id="cntNote"></small></span></div>
 </section>
 
@@ -107,22 +107,51 @@ input[type=range]{flex:1;accent-color:var(--gold);height:44px}
 .go{min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font:700 21px Fredoka,sans-serif;cursor:pointer;box-shadow:0 5px 0 #8f1724}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1724}
 .note{font-size:14px;color:var(--mute);margin:-8px 0 0}
+.f[hidden]{display:none}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.styles .th canvas{width:80px;height:80px}
+.var{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.var span{font:600 16px Fredoka,sans-serif}
+.var b{color:var(--gold)}
+.again{min-height:48px;border-radius:14px;border:2px solid var(--gold);background:#3a2a0f;color:var(--ink);font:700 17px Fredoka,sans-serif;cursor:pointer;padding:6px 16px}
 #msg{min-height:1.2em;color:var(--gold);font-weight:700;margin:-8px 0 0}
 </style>
 <main class="wrap app">
   <div class="stage">
-    <div id="view" aria-label="Aperçu 3D de la boule, à faire tourner"><p id="load">Préparation de l'atelier 3D…</p></div>
+    <div id="view" aria-label="Aperçu 3D, à faire tourner"><p id="load">Préparation de l'atelier 3D…</p></div>
     <div class="vbtn"><button type="button" id="vFace">De face</button><button type="button" id="vBiais">De biais</button><button type="button" id="vTourne" aria-pressed="true">Rotation auto</button></div>
-    <p class="hint">Fais tourner la boule à la souris ou au doigt, zoome avec la molette ou en pinçant.</p>
+    <p class="hint">Fais-la tourner à la souris ou au doigt, zoome avec la molette ou en pinçant.</p>
     <div class="dims" id="dims"></div>
   </div>
 
   <div class="panel">
     <div class="f">
+      <span class="lb">Forme</span>
+      <div class="seg" id="shapes">
+        <button type="button" data-s="boule" aria-pressed="true">Boule de Noël</button>
+        <button type="button" data-s="flocon" aria-pressed="false">Grand flocon</button>
+      </div>
+    </div>
+    <div class="f">
       <label for="name">Prénom</label>
       <input type="text" id="name" maxlength="14" value="Papa" autocomplete="off">
     </div>
-    <div class="f">
+    <div class="f" id="fStyle" hidden>
+      <span class="lb">Style du flocon</span>
+      <div class="styles" id="styles"></div>
+    </div>
+    <div class="f" id="fVar" hidden>
+      <div class="var"><span>Variante n° <b id="seedOut">1</b></span><button type="button" class="again" id="again">❄ Un autre flocon</button></div>
+    </div>
+    <div class="f" id="fPlace" hidden>
+      <span class="lb">Prénom sur</span>
+      <div class="seg" id="places">
+        <button type="button" data-p="0" aria-pressed="true">Médaillon central</button>
+        <button type="button" data-p="1" aria-pressed="false">Barre horizontale</button>
+      </div>
+      <small>Médaillon pour les prénoms courts, barre pour les longs.</small>
+    </div>
+    <div class="f" id="fDecor">
       <span class="lb">Décor</span>
       <div class="themes" id="themes"></div>
     </div>
@@ -130,11 +159,15 @@ input[type=range]{flex:1;accent-color:var(--gold);height:44px}
       <span class="lb">Police</span>
       <div class="fonts" id="fonts"></div>
     </div>
-    <div class="f">
+    <div class="f" id="fDiaF" hidden>
+      <label for="diaF">Diamètre <small>(de 80 à 150 mm)</small></label>
+      <div class="row"><input type="range" id="diaF" min="80" max="150" step="5" value="120"><span class="out" id="diaFOut">120 mm</span></div>
+    </div>
+    <div class="f" id="fDia">
       <label for="dia">Diamètre <small>(de 60 à 120 mm)</small></label>
       <div class="row"><input type="range" id="dia" min="60" max="120" step="5" value="80"><span class="out" id="diaOut">80 mm</span></div>
     </div>
-    <div class="f">
+    <div class="f" id="fSize">
       <span class="lb">Taille du prénom</span>
       <div class="seg" id="sizes">
         <button type="button" data-m="0" aria-pressed="true">Normale</button>
@@ -162,7 +195,7 @@ input[type=range]{flex:1;accent-color:var(--gold);height:44px}
 <section class="how"><div class="wrap">
   <h2>Comment l'imprimer</h2>
   <div class="steps">
-    <div class="st"><h3>Imprimer en blanc</h3><p>Pose la boule à plat, sans support. Couches de 0,2 mm, remplissage 20 % ou plus.</p></div>
+    <div class="st"><h3>Imprimer en blanc</h3><p>Pose-la à plat, sans support. Couches de 0,2 mm, remplissage 20 % ou plus.</p></div>
     <div class="st"><h3>Changer de couleur (option)</h3><p>Ajoute une pause à <b id="zPause">Z = 3,00 mm</b> dans ton trancheur : le prénom sortira dans une autre couleur.</p></div>
     <div class="st"><h3>Peindre</h3><p>Aux stylos acryliques, sur le décor et sur le prénom en relief. Un vernis par-dessus, et c'est prêt pour le sapin.</p></div>
   </div>
@@ -204,6 +237,7 @@ footer img{display:block;height:64px;width:auto;background:var(--ink);border-rad
 <script src="lib/OrbitControls.js"></script>
 <script src="lib/opentype.min.js"></script>
 <script src="boule.js"></script>
+<script src="flocon.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
