@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3DS – Maker 3D Services</title>
+<meta name="description" content="Modélisation et impression 3D sur mesure. Retrouvez M3DS sur Instagram, TikTok et WhatsApp.">
+<!-- Aperçu lors du partage (SMS, WhatsApp, mail) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://m3ds-fr.github.io/carte/">
+<meta property="og:title" content="M3DS – Maker 3D Services">
+<meta property="og:description" content="Modélisation et impression 3D sur mesure. Instagram, TikTok, WhatsApp.">
+<meta property="og:image" content="https://m3ds-fr.github.io/carte/carte-m3ds.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0f1115;--card:#181b22;--txt:#f2f4f8;--mute:#9aa3b2;--acc:#ff7a1a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:radial-gradient(circle at 30% 0%,#22262f,var(--bg) 70%);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);padding:24px}
+  .card{width:100%;max-width:380px;background:var(--card);border-radius:22px;padding:32px 24px 20px;
+        text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid #262a33}
+  .logo{font-size:52px;font-weight:900;letter-spacing:3px;line-height:1}
+  .logo span{color:var(--acc)}
+  .sub{color:var(--mute);margin:8px 0 26px;font-size:15px}
+  a.btn{display:flex;align-items:center;gap:14px;padding:14px 18px;margin:10px 0;border-radius:14px;
+        color:#fff;text-decoration:none;font-weight:600;font-size:16px;transition:transform .15s}
+  a.btn:active,a.btn:hover{transform:scale(1.02)}
+  a.btn svg{width:24px;height:24px;flex:none}
+  a.btn small{margin-left:auto;font-weight:400;opacity:.85;font-size:13px}
+  .ig{background:linear-gradient(90deg,#833ab4,#e1306c,#f77737)}
+  .tt{background:#111;border:1px solid #333}
+  .wa{background:#1fa855}
+  .fb{background:#1877f2;display:none!important} /* à activer quand le lien Facebook sera prêt */
+  .extra{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:14px}
+  .extra a{color:var(--mute);text-decoration:none}
+  .extra a:hover{color:var(--acc)}
+  .ver{margin-top:18px;font-size:11px;color:#5d6472}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo">M3D<span>S</span></div>
+  <p class="sub">Maker 3D Services · Modélisation &amp; impression 3D</p>
 
+  <a class="btn ig" href="https://www.instagram.com/m3dsfrance" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+    Instagram <small>@m3dsfrance</small></a>
+
+  <a class="btn tt" href="https://www.tiktok.com/@m3dsfr" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    TikTok <small>@m3dsfr</small></a>
+
+  <a class="btn wa" href="https://wa.me/33769187124" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>
+    WhatsApp <small>07 69 18 71 24</small></a>
+
+  <!-- Facebook : remplacer l'adresse puis supprimer "display:none" dans .fb -->
+  <a class="btn fb" href="https://www.facebook.com/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>
+    Facebook <small>M3DS</small></a>
+
+  <div class="extra">
+    <a href="https://m3ds-fr.github.io/" target="_blank" rel="noopener">🌐 Site</a>
+    <a href="https://ko-fi.com/m3dslab" target="_blank" rel="noopener">☕ Ko-fi</a>
+  </div>
+  <p class="ver">v1.0.0</p>
+</main>
+</body>
+</html>
