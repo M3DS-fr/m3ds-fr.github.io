@@ -1,0 +1,72 @@
+/* Diag 3D : mêmes couleurs et police que l'application (thème « Buse chaude »). */
+@font-face{font-family:Barlow;src:url(fonts/barlow-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{color-scheme:dark;--noir:#161616;--orange:#fa6831;--tuile:#2e2e2e;--gris:#c4c4c4;--titres:"Barlow Condensed","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noir);color:#fff;font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:var(--titres);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.uni{white-space:nowrap}
+h1{font-size:clamp(38px,5.4vw,68px)}
+h2{font-size:clamp(32px,3.6vw,44px);margin-bottom:28px}
+h3{font-size:25px;margin:20px 0 6px}
+p{margin:0 0 14px}
+.bande{padding:clamp(44px,6vw,84px) max(20px,calc((100vw - 1180px)/2))}
+
+header.bande{background:var(--orange);color:var(--noir);padding-block:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 28px}
+.marque{display:flex;align-items:center;gap:12px;font:700 28px/1 var(--titres);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{font-weight:600;text-decoration:none;padding:9px 0}
+nav a:hover{text-decoration:underline}
+
+.hero{background:var(--orange);color:var(--noir);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px clamp(32px,6vw,90px);align-items:center;padding-top:clamp(20px,3vw,40px)}
+.intro>p{font-size:20px;max-width:34em;margin-top:20px}
+.intro>.requis{font-size:17px;font-weight:600;margin:16px 0 0}
+.hero video{width:auto;height:min(660px,78vh);min-height:480px;aspect-ratio:9/16;background:var(--noir);border:7px solid var(--noir);border-radius:26px}
+.telecharger{background:var(--noir);color:#fff;border-radius:4px;padding:20px 24px;margin-top:28px;max-width:470px}
+.telecharger strong{font:700 28px/1.1 var(--titres)}
+.telecharger p{margin:6px 0 0;color:var(--gris)}
+
+.ecrans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 26px}
+.ecrans img{border:5px solid #3d3d3d;border-radius:14px;width:100%}
+.ecrans p{color:var(--gris);margin:0}
+.note{color:var(--gris);font-size:15px;margin:36px 0 0}
+
+.clair{background:#f3f1ee;color:var(--noir)}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(36px,7vw,100px)}
+dl{margin:0}
+dt{font:700 23px/1.2 var(--titres)}
+dd{margin:4px 0 22px}
+.liens{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600}
+ol{list-style:none;counter-reset:e;margin:0 0 28px;padding:0}
+ol li{counter-increment:e;position:relative;padding:0 0 22px 58px}
+ol li::before{content:counter(e);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:4px;background:var(--orange);font:700 24px/38px var(--titres);text-align:center}
+
+.versions{list-style:none;margin:0;padding:0}
+.versions li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid #444}
+.versions b{font:700 27px/1.1 var(--titres);color:var(--orange)}
+.versions p{margin:0}
+.versions em{display:inline-block;font-style:normal;font-size:15px;color:var(--gris);border:1px solid #777;border-radius:4px;padding:0 8px;margin-left:10px}
+
+.orange{background:var(--orange);color:var(--noir)}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.contacts a{background:var(--noir);color:#fff;font-weight:600;text-decoration:none;border-radius:4px;padding:13px 20px}
+.contacts a:hover{background:#000;text-decoration:underline}
+
+footer.bande{padding-block:32px;color:var(--gris);font-size:15px}
+footer p{margin:0 0 4px}
+
+@media(max-width:900px){.ecrans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hero,.deux{grid-template-columns:minmax(0,1fr)}
+  .hero video{height:auto;min-height:0;width:min(100%,330px);margin:auto}
+  nav{gap:0 16px}nav a{font-size:16px}
+}
+@media(max-width:480px){.ecrans{gap:30px 14px}.ecrans h3{font-size:22px}.ecrans p{font-size:16px}.versions li{grid-template-columns:62px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
