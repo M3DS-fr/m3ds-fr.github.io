@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diag 3D, par M3DS</title>
+<meta name="description" content="Diag 3D, l'application Android de M3DS qui cherche la cause d'une impression 3D ratée à partir d'une photo ou d'une description, et propose les réglages à essayer dans Orca Slicer.">
+<link rel="canonical" href="https://m3ds-fr.github.io/diag3d/">
+<link rel="icon" type="image/svg+xml" href="img/icone.svg">
+<meta name="theme-color" content="#fa6831">
+<!-- Aperçu lors du partage (SMS, WhatsApp, réseaux) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://m3ds-fr.github.io/diag3d/">
+<meta property="og:title" content="Diag 3D, par M3DS">
+<meta property="og:description" content="Une photo du défaut, une cause probable, les réglages à essayer dans Orca Slicer.">
+<meta property="og:image" content="https://m3ds-fr.github.io/diag3d/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bande">
+  <a class="marque" href="#haut"><img src="img/icone.svg" alt="" width="40" height="40">Diag 3D</a>
+  <nav>
+    <a href="#fonctions">L'application</a>
+    <a href="#avant">Installer</a>
+    <a href="#versions">Nouveautés</a>
+    <a href="https://m3ds-fr.github.io/">M3DS</a>
+  </nav>
+</header>
+
+<main id="haut">
+
+<section class="hero bande">
+  <div class="intro">
+    <h1>Ton impression 3D est ratée&nbsp;? <span class="uni">Montre-la</span> à Diag&nbsp;3D.</h1>
+    <p>Prends le défaut en photo ou décris-le. L'application cherche la cause probable avec une IA et te dit quels réglages essayer dans Orca&nbsp;Slicer.</p>
+
+    <!-- TÉLÉCHARGEMENT : remplacer tout ce bloc quand la version est validée. -->
+    <div class="telecharger" id="telecharger">
+      <strong>Téléchargement bientôt</strong>
+      <p>La version 1.2.9 est en cours d'essai. Une fois validée, tu trouveras ici comment l'obtenir.</p>
+    </div>
+    <!-- FIN TÉLÉCHARGEMENT -->
+
+    <p class="requis">Android 9 ou plus récent. Réservée aux 18 ans et plus.</p>
+  </div>
+  <video controls playsinline preload="none" poster="img/affiche-video.jpg" width="720" height="1280" aria-label="Vidéo de présentation de Diag 3D, 35 secondes, sous-titrée">
+    <source src="demo.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section id="fonctions" class="bande">
+  <h2>De la photo au réglage qui marche</h2>
+  <div class="ecrans">
+    <article>
+      <img src="img/diagnostic.webp" alt="Écran de diagnostic : coin décollé, plateau trop froid, plaque à passer de 70 à 80 °C" width="778" height="1315" loading="lazy">
+      <h3>Un diagnostic à suivre</h3>
+      <p>La cause probable, ce qu'il faut vérifier sur l'imprimante, puis les réglages à essayer un par un.</p>
+    </article>
+    <article>
+      <img src="img/avant-apres.webp" alt="Écran avant / après : deux photos de la même pièce comparées" width="778" height="1315" loading="lazy">
+      <h3>Avant et après</h3>
+      <p>Tu réimprimes, l'IA compare les deux photos. La solution qui a marché est gardée et se retrouve par la recherche.</p>
+    </article>
+    <article>
+      <img src="img/calculateur.webp" alt="Calculateur : test de débit maximal, résultat 14,9 mm³/s" width="778" height="1315" loading="lazy">
+      <h3>Les calibrations calculées</h3>
+      <p>Débit, débit maximal, Pressure Advance et rétraction&nbsp;: tu mesures le test d'Orca, il donne la valeur. Même hors ligne.</p>
+    </article>
+    <article>
+      <img src="img/entretien.webp" alt="Onglet Entretien : choix du type d'imprimante et de ses guidages" width="778" height="1315" loading="lazy">
+      <h3>L'entretien du mois</h3>
+      <p>Une fiche à cocher adaptée à ta machine, plateau mobile, CoreXY ou delta, avec un rappel un mois plus tard.</p>
+    </article>
+  </div>
+  <p class="note">Captures de l'application. Les diagnostics montrés sont des exemples et les pièces photographiées des illustrations.</p>
+</section>
+
+<section id="avant" class="clair bande">
+  <div class="deux">
+    <div>
+      <h2>Avant d'installer</h2>
+      <dl>
+        <dt>Une version test limitée à 5 problèmes</dt>
+        <dd>Tu peux envoyer 5 problèmes à l'IA et en discuter autant que nécessaire. La recherche, le calculateur et l'entretien ne comptent pas.</dd>
+        <dt>Ta propre clé d'IA</dt>
+        <dd>L'application fonctionne avec une clé Gemini (Google), GLM (Z.ai) ou les deux. Des boutons ouvrent les pages pour les créer. En Europe, au Royaume-Uni et en Suisse, Google demande d'activer la facturation&nbsp;: l'usage de Gemini peut donc t'être facturé par Google.</dd>
+        <dt>Tes photos et tes textes</dt>
+        <dd>Ils partent directement chez le service choisi, sans passer par M3DS. Avec GLM, ils sont envoyés à Z.ai, un service d'origine chinoise qui les traite en général à Singapour. Tes fiches et tes clés restent sur ton téléphone.</dd>
+        <dt>Une IA peut se tromper</dt>
+        <dd>Vérifie chaque valeur avant de l'essayer et respecte les températures maximales de ton imprimante et de ton filament.</dd>
+      </dl>
+      <p class="liens"><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Conditions de Gemini</a> <a href="https://docs.z.ai/legal-agreement/terms-of-use" target="_blank" rel="noopener">Conditions de GLM</a></p>
+    </div>
+    <div>
+      <h2>L'installation</h2>
+      <ol>
+        <li><strong>Ouvre le fichier de l'application</strong> sur ton téléphone. Il se termine par <em>.apk</em>.</li>
+        <li><strong>Autorise l'installation.</strong> L'application ne vient pas du Play Store&nbsp;: Android te demande d'accepter les applications de cette source.</li>
+        <li><strong>Indique ton imprimante</strong> dans les Réglages&nbsp;: la marque et le modèle suffisent.</li>
+        <li><strong>Colle ta clé</strong>, appuie sur «&nbsp;Vérifier les clés&nbsp;», puis sur «&nbsp;Enregistrer&nbsp;».</li>
+      </ol>
+      <p>Pour une mise à jour, installe la nouvelle version par-dessus l'ancienne. Si tu désinstalles l'application, tes fiches et tes clés sont effacées&nbsp;: fais d'abord une sauvegarde de tes fiches dans les Réglages.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NOUVEAUTÉS : ajouter la nouvelle version en haut de la liste. -->
+<section id="versions" class="bande">
+  <h2>Nouveautés</h2>
+  <ul class="versions">
+    <li><b>1.2.9</b><p>Version test à 5 problèmes et bouton «&nbsp;Signaler un bug&nbsp;».<em>En cours d'essai</em></p></li>
+    <li><b>1.2.8</b><p>Numéro de version affiché au démarrage et dans les Réglages.</p></li>
+    <li><b>1.2.7</b><p>Marque et modèle de ton imprimante transmis à l'IA à chaque demande.</p></li>
+    <li><b>1.2.6</b><p>Entretien adapté à toutes les imprimantes à filament, page de démarrage et aide pour créer ses clés.</p></li>
+    <li><b>1.2.5</b><p>Onglet Entretien avec rappel mensuel.</p></li>
+    <li><b>1.2.4</b><p>Discussion libre avec l'IA et calculateur de calibration.</p></li>
+  </ul>
+</section>
+
+<section id="contact" class="orange bande">
+  <h2>Une question, un bug&nbsp;?</h2>
+  <p class="contacts">
+    <a href="mailto:maker3dservices@gmail.com?subject=Diag%203D">maker3dservices@gmail.com</a>
+    <a href="https://www.tiktok.com/@m3dsfr" target="_blank" rel="noopener">TikTok @m3dsfr</a>
+    <a href="https://ko-fi.com/m3dslab" target="_blank" rel="noopener">Soutenir M3DS sur Ko-fi</a>
+  </p>
+</section>
+
+</main>
+
+<footer class="bande">
+  <p>Diag 3D est une application de <a href="https://m3ds-fr.github.io/">M3DS, modélisation et impression 3D</a>.</p>
+  <p>Application indépendante, sans lien avec Google, Z.ai, Orca Slicer ni les fabricants d'imprimantes.</p>
+</footer>
+
+</body>
+</html>
