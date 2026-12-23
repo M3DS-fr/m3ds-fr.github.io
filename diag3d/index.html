@@ -36,10 +36,10 @@
     <h1>Ton impression 3D est ratée&nbsp;? <span class="uni">Montre-la</span> à Diag&nbsp;3D.</h1>
     <p>Prends le défaut en photo ou décris-le. L'application cherche la cause probable avec une IA et te dit quels réglages essayer dans Orca&nbsp;Slicer.</p>
 
-    <!-- TÉLÉCHARGEMENT : remplacer tout ce bloc quand la version est validée. -->
+    <!-- TÉLÉCHARGEMENT : à chaque version, déposer le nouvel APK signé dans ce dossier, puis changer le nom du fichier, le numéro et la taille. -->
     <div class="telecharger" id="telecharger">
-      <strong>Téléchargement bientôt</strong>
-      <p>La version 1.2.9 est en cours d'essai. Une fois validée, tu trouveras ici comment l'obtenir.</p>
+      <a href="diag3d-1.2.10.apk" download>Télécharger Diag&nbsp;3D</a>
+      <p>Version 1.2.10 pour testeurs, fichier APK de @TAILLE@&nbsp;Mo. Ouvre cette page sur ton téléphone Android, puis suis <a href="#installation">l'aide à l'installation</a>.</p>
     </div>
     <!-- FIN TÉLÉCHARGEMENT -->
 
@@ -82,8 +82,11 @@
     <div>
       <h2>Avant d'installer</h2>
       <dl>
-        <dt>Une version test limitée à 5 problèmes</dt>
-        <dd>Tu peux envoyer 5 problèmes à l'IA et en discuter autant que nécessaire. La recherche, le calculateur et l'entretien ne comptent pas.</dd>
+        <dt>Une version testeur, avec des limites</dt>
+        <dd>
+          <ul class="limites"><li><b>5</b> problèmes envoyés à l'IA</li><li><b>5</b> fiches manuelles</li><li><b>5</b> optimisations Orca</li></ul>
+          Effacer ne redonne pas d'essai. Discuter dans un problème déjà ouvert, la recherche, le calculateur et l'entretien sont sans limite. Pour aller plus loin, écris à M3DS&nbsp;: un code peut débloquer ton téléphone.
+        </dd>
         <dt>Ta propre clé d'IA</dt>
         <dd>L'application fonctionne avec une clé Gemini (Google), GLM (Z.ai) ou les deux. Des boutons ouvrent les pages pour les créer. En Europe, au Royaume-Uni et en Suisse, Google demande d'activer la facturation&nbsp;: l'usage de Gemini peut donc t'être facturé par Google.</dd>
         <dt>Tes photos et tes textes</dt>
@@ -94,14 +97,15 @@
       <p class="liens"><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Conditions de Gemini</a> <a href="https://docs.z.ai/legal-agreement/terms-of-use" target="_blank" rel="noopener">Conditions de GLM</a></p>
     </div>
     <div>
-      <h2>L'installation</h2>
+      <h2 id="installation">L'installation</h2>
       <ol>
-        <li><strong>Ouvre le fichier de l'application</strong> sur ton téléphone. Il se termine par <em>.apk</em>.</li>
-        <li><strong>Autorise l'installation.</strong> L'application ne vient pas du Play Store&nbsp;: Android te demande d'accepter les applications de cette source.</li>
-        <li><strong>Indique ton imprimante</strong> dans les Réglages&nbsp;: la marque et le modèle suffisent.</li>
-        <li><strong>Colle ta clé</strong>, appuie sur «&nbsp;Vérifier les clés&nbsp;», puis sur «&nbsp;Enregistrer&nbsp;».</li>
+        <li><strong>Télécharge le fichier</strong> depuis cette page, sur ton téléphone, puis ouvre-le. Son nom se termine par <em>.apk</em>.</li>
+        <li><strong>Autorise l'installation.</strong> L'application ne vient pas du Play Store&nbsp;: Android te demande d'accepter les applications de cette source (ton navigateur ou tes fichiers). Tu pourras retirer cette autorisation ensuite.</li>
+        <li><strong>Si Play Protect affiche un avertissement</strong>, c'est que Google ne connaît pas encore l'application. Accepte l'analyse si elle est proposée, et ne désactive pas Play Protect.</li>
+        <li><strong>Indique ton imprimante</strong> dans Réglages, «&nbsp;Mon imprimante&nbsp;»&nbsp;: la marque et le modèle suffisent.</li>
+        <li><strong>Colle ta clé</strong> dans Réglages, «&nbsp;Clés des IA&nbsp;», appuie sur «&nbsp;Vérifier les clés&nbsp;», puis sur «&nbsp;Enregistrer&nbsp;».</li>
       </ol>
-      <p>Pour une mise à jour, installe la nouvelle version par-dessus l'ancienne. Si tu désinstalles l'application, tes fiches et tes clés sont effacées&nbsp;: fais d'abord une sauvegarde de tes fiches dans les Réglages.</p>
+      <p>Pour une mise à jour, installe la nouvelle version par-dessus l'ancienne. Si tu désinstalles l'application, tes fiches et tes clés sont effacées&nbsp;: fais d'abord une sauvegarde de tes fiches dans Réglages, «&nbsp;Sauvegarde&nbsp;». Par sécurité, ne prends l'application que sur cette page.</p>
     </div>
   </div>
 </section>
@@ -110,7 +114,8 @@
 <section id="versions" class="bande">
   <h2>Nouveautés</h2>
   <ul class="versions">
-    <li><b>1.2.9</b><p>Version test à 5 problèmes et bouton «&nbsp;Signaler un bug&nbsp;».<em>En cours d'essai</em></p></li>
+    <li><b>1.2.10</b><p>Première version à télécharger. Calculateur dans son propre onglet, réglages rangés par rubrique, limites de la version testeur annoncées au premier lancement.</p></li>
+    <li><b>1.2.9</b><p>Version test et bouton «&nbsp;Signaler un bug&nbsp;».</p></li>
     <li><b>1.2.8</b><p>Numéro de version affiché au démarrage et dans les Réglages.</p></li>
     <li><b>1.2.7</b><p>Marque et modèle de ton imprimante transmis à l'IA à chaque demande.</p></li>
     <li><b>1.2.6</b><p>Entretien adapté à toutes les imprimantes à filament, page de démarrage et aide pour créer ses clés.</p></li>

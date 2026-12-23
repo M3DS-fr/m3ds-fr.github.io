@@ -30,8 +30,9 @@ nav a:hover{text-decoration:underline}
 .intro>.requis{font-size:17px;font-weight:600;margin:16px 0 0}
 .hero video{width:auto;height:min(660px,78vh);min-height:480px;aspect-ratio:9/16;background:var(--noir);border:7px solid var(--noir);border-radius:26px}
 .telecharger{background:var(--noir);color:#fff;border-radius:4px;padding:20px 24px;margin-top:28px;max-width:470px}
-.telecharger strong{font:700 28px/1.1 var(--titres)}
-.telecharger p{margin:6px 0 0;color:var(--gris)}
+.telecharger>a{display:block;background:var(--orange);color:var(--noir);border-radius:4px;padding:16px 20px;font:700 28px/1.1 var(--titres);text-align:center;text-decoration:none}
+.telecharger>a:hover{background:#ff8a5b}
+.telecharger p{margin:14px 0 0;color:var(--gris)}
 
 .ecrans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 26px}
 .ecrans img{border:5px solid #3d3d3d;border-radius:14px;width:100%}
@@ -43,6 +44,8 @@ nav a:hover{text-decoration:underline}
 dl{margin:0}
 dt{font:700 23px/1.2 var(--titres)}
 dd{margin:4px 0 22px}
+.limites{list-style:none;display:flex;flex-wrap:wrap;gap:4px 26px;margin:0 0 8px;padding:0;font-weight:600}
+.limites b{font:700 32px/1 var(--titres)}
 .liens{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600}
 ol{list-style:none;counter-reset:e;margin:0 0 28px;padding:0}
 ol li{counter-increment:e;position:relative;padding:0 0 22px 58px}
