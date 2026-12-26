@@ -33,6 +33,7 @@ nav a:hover{text-decoration:underline}
 .telecharger>a{display:block;background:var(--orange);color:var(--noir);border-radius:4px;padding:16px 20px;font:700 28px/1.1 var(--titres);text-align:center;text-decoration:none}
 .telecharger>a:hover{background:#ff8a5b}
 .telecharger p{margin:14px 0 0;color:var(--gris)}
+.telecharger .compteur{color:#fff;font:600 23px/1.2 var(--titres);text-align:center}
 
 .ecrans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 26px}
 .ecrans img{border:5px solid #3d3d3d;border-radius:14px;width:100%}

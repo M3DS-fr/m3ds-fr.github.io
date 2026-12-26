@@ -36,9 +36,10 @@
     <h1>Ton impression 3D est ratée&nbsp;? <span class="uni">Montre-la</span> à Diag&nbsp;3D.</h1>
     <p>Prends le défaut en photo ou décris-le. L'application cherche la cause probable avec une IA et te dit quels réglages essayer dans Orca&nbsp;Slicer.</p>
 
-    <!-- TÉLÉCHARGEMENT : à chaque version, déposer le nouvel APK signé dans ce dossier, puis changer le nom du fichier, le numéro et la taille. -->
+    <!-- TÉLÉCHARGEMENT : à chaque version, créer une Release GitHub « diag3d-X.Y.Z » avec le nouvel APK signé, puis changer l'adresse, le numéro et la taille. Garder les anciennes Releases : le compteur additionne leurs téléchargements. -->
     <div class="telecharger" id="telecharger">
-      <a href="diag3d-1.2.11.apk" download>Télécharger Diag&nbsp;3D</a>
+      <a href="https://github.com/M3DS-fr/m3ds-fr.github.io/releases/download/diag3d-1.2.11/diag3d-1.2.11.apk">Télécharger Diag&nbsp;3D</a>
+      <p class="compteur" id="compteur" hidden></p>
       <p>Version 1.2.11 pour testeurs, fichier APK de 23&nbsp;Mo. Ouvre cette page sur ton téléphone Android, puis suis <a href="#installation">l'aide à l'installation</a>.</p>
     </div>
     <!-- FIN TÉLÉCHARGEMENT -->
@@ -140,6 +141,24 @@
   <p>Diag 3D est une application de <a href="https://m3ds-fr.github.io/">M3DS, modélisation et impression 3D</a>.</p>
   <p>Application indépendante, sans lien avec Google, Z.ai, Orca Slicer ni les fabricants d'imprimantes.</p>
 </footer>
+
+<script>
+/* Compteur : total des téléchargements des APK Diag 3D, toutes versions, donné par GitHub.
+   Sans réponse de GitHub, la ligne reste masquée. */
+(async () => {
+  try {
+    const reponse = await fetch("https://api.github.com/repos/M3DS-fr/m3ds-fr.github.io/releases?per_page=100");
+    if (!reponse.ok) return;
+    const fichiers = (await reponse.json()).flatMap(version => version.assets)
+      .filter(fichier => /^diag3d-.*\.apk$/.test(fichier.name));
+    if (!fichiers.length) return;
+    const total = fichiers.reduce((somme, fichier) => somme + fichier.download_count, 0);
+    const ligne = document.getElementById("compteur");
+    ligne.textContent = total.toLocaleString("fr-FR") + (total > 1 ? " téléchargements" : " téléchargement");
+    ligne.hidden = false;
+  } catch (erreur) { /* GitHub injoignable : pas de compteur */ }
+})();
+</script>
 
 </body>
 </html>
